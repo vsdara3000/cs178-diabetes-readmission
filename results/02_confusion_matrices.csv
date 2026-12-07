@@ -1,0 +1,5 @@
+classifier,TN,FP,FN,TP
+Logistic Regression,14052,3628,1364,947
+k-Nearest Neighbors,12351,5329,1134,1177
+Neural Network (MLP),13847,3833,1306,1005
+Random Forest,14466,3214,1411,900

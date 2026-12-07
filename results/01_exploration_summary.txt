@@ -1,0 +1,117 @@
+Rows (encounters): 101,766
+Columns: 50
+Unique patients: 71,518
+
+Columns and dtypes:
+encounter_id                int64
+patient_nbr                 int64
+race                          str
+gender                        str
+age                           str
+weight                        str
+admission_type_id           int64
+discharge_disposition_id    int64
+admission_source_id         int64
+time_in_hospital            int64
+payer_code                    str
+medical_specialty             str
+num_lab_procedures          int64
+num_procedures              int64
+num_medications             int64
+number_outpatient           int64
+number_emergency            int64
+number_inpatient            int64
+diag_1                        str
+diag_2                        str
+diag_3                        str
+number_diagnoses            int64
+max_glu_serum                 str
+A1Cresult                     str
+metformin                     str
+repaglinide                   str
+nateglinide                   str
+chlorpropamide                str
+glimepiride                   str
+acetohexamide                 str
+glipizide                     str
+glyburide                     str
+tolbutamide                   str
+pioglitazone                  str
+rosiglitazone                 str
+acarbose                      str
+miglitol                      str
+troglitazone                  str
+tolazamide                    str
+examide                       str
+citoglipton                   str
+insulin                       str
+glyburide-metformin           str
+glipizide-metformin           str
+glimepiride-pioglitazone      str
+metformin-rosiglitazone       str
+metformin-pioglitazone        str
+change                        str
+diabetesMed                   str
+readmitted                    str
+
+Target 'readmitted' distribution:
+            count    pct
+readmitted              
+NO          54864  53.91
+>30         35545  34.93
+<30         11357  11.16
+
+Percent missing (columns with any missing):
+weight               96.86
+max_glu_serum        94.75
+A1Cresult            83.28
+medical_specialty    49.08
+payer_code           39.56
+race                  2.23
+diag_3                1.40
+diag_2                0.35
+diag_1                0.02
+
+Numeric feature summary:
+                       count   mean    std  min   25%   50%   75%    max
+time_in_hospital    101766.0   4.40   2.99  1.0   2.0   4.0   6.0   14.0
+num_lab_procedures  101766.0  43.10  19.67  1.0  31.0  44.0  57.0  132.0
+num_procedures      101766.0   1.34   1.71  0.0   0.0   1.0   2.0    6.0
+num_medications     101766.0  16.02   8.13  1.0  10.0  15.0  20.0   81.0
+number_outpatient   101766.0   0.37   1.27  0.0   0.0   0.0   0.0   42.0
+number_emergency    101766.0   0.20   0.93  0.0   0.0   0.0   0.0   76.0
+number_inpatient    101766.0   0.64   1.26  0.0   0.0   0.0   1.0   21.0
+number_diagnoses    101766.0   7.42   1.93  1.0   6.0   8.0   9.0   16.0
+
+<30-day readmission rate by age group (%):
+age
+[0-10)       1.86
+[10-20)      5.79
+[20-30)     14.24
+[30-40)     11.23
+[40-50)     10.60
+[50-60)      9.67
+[60-70)     11.13
+[70-80)     11.77
+[80-90)     12.08
+[90-100)    11.10
+
+<30-day readmission rate by number of prior inpatient visits (capped at 5) (%):
+number_inpatient
+0     8.44
+1    12.92
+2    17.43
+3    20.29
+4    23.61
+5    36.41
+
+Mean of numeric features by <30-day readmission (0 = no, 1 = yes):
+readmit_lt30            0      1
+time_in_hospital     4.35   4.77
+num_lab_procedures  42.95  44.23
+num_procedures       1.35   1.28
+num_medications     15.91  16.90
+number_outpatient    0.36   0.44
+number_emergency     0.18   0.36
+number_inpatient     0.56   1.22
+number_diagnoses     7.39   7.69

@@ -1,0 +1,25 @@
+A,B,error_type,n_errors_A,n_errors_B,pct_of_A_errors_also_made_by_B
+Logistic Regression,k-Nearest Neighbors,false negatives,1364,1134,73.31378299120234
+Logistic Regression,k-Nearest Neighbors,false positives,3628,5329,80.31973539140022
+Logistic Regression,Neural Network (MLP),false negatives,1364,1306,88.63636363636364
+Logistic Regression,Neural Network (MLP),false positives,3628,3833,82.4696802646086
+Logistic Regression,Random Forest,false negatives,1364,1411,91.49560117302053
+Logistic Regression,Random Forest,false positives,3628,3214,72.18853362734289
+k-Nearest Neighbors,Logistic Regression,false negatives,1134,1364,88.18342151675485
+k-Nearest Neighbors,Logistic Regression,false positives,5329,3628,54.681929067367236
+k-Nearest Neighbors,Neural Network (MLP),false negatives,1134,1306,85.80246913580247
+k-Nearest Neighbors,Neural Network (MLP),false positives,5329,3833,55.676487145805964
+k-Nearest Neighbors,Random Forest,false negatives,1134,1411,91.26984126984127
+k-Nearest Neighbors,Random Forest,false positives,5329,3214,50.7412272471383
+Neural Network (MLP),Logistic Regression,false negatives,1306,1364,92.57274119448698
+Neural Network (MLP),Logistic Regression,false positives,3833,3628,78.05896164883903
+Neural Network (MLP),k-Nearest Neighbors,false negatives,1306,1134,74.50229709035222
+Neural Network (MLP),k-Nearest Neighbors,false positives,3833,5329,77.4067310200887
+Neural Network (MLP),Random Forest,false negatives,1306,1411,94.2572741194487
+Neural Network (MLP),Random Forest,false positives,3833,3214,71.04096008348552
+Random Forest,Logistic Regression,false negatives,1411,1364,88.4479092841956
+Random Forest,Logistic Regression,false positives,3214,3628,81.48724331051649
+Random Forest,k-Nearest Neighbors,false negatives,1411,1134,73.35223245924875
+Random Forest,k-Nearest Neighbors,false positives,3214,5329,84.13192283758556
+Random Forest,Neural Network (MLP),false negatives,1411,1306,87.24309000708718
+Random Forest,Neural Network (MLP),false positives,3214,3833,84.72308649657748

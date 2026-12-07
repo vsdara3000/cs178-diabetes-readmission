@@ -1,0 +1,130 @@
+Selected hyperparameters (from script 02): {'Logistic Regression': {'C': 0.01}, 'k-Nearest Neighbors': {'k': 401, 'weights': 'distance'}, 'Neural Network (MLP)': {'hidden': (256,), 'alpha': 0.01}, 'Random Forest': {'n_estimators': 300, 'max_depth': 20, 'min_samples_leaf': 10}}
+
+--- Complexity sweep: Logistic Regression ---
+  C (inverse L2 strength) = 1e-05: train AUC 0.6406  val AUC 0.6380
+  C (inverse L2 strength) = 0.0001: train AUC 0.6436  val AUC 0.6413
+  C (inverse L2 strength) = 0.001: train AUC 0.6544  val AUC 0.6518
+  C (inverse L2 strength) = 0.01: train AUC 0.6677  val AUC 0.6589
+  C (inverse L2 strength) = 0.1: train AUC 0.6738  val AUC 0.6569
+  C (inverse L2 strength) = 1: train AUC 0.6756  val AUC 0.6540
+  C (inverse L2 strength) = 10: train AUC 0.6757  val AUC 0.6531
+  C (inverse L2 strength) = 100: train AUC 0.6755  val AUC 0.6531
+  C (inverse L2 strength) = 1000: train AUC 0.6757  val AUC 0.6530
+
+--- Complexity sweep: k-Nearest Neighbors ---
+  1 / k  (k = number of neighbors) = 801: train AUC 0.6507  val AUC 0.6382
+  1 / k  (k = number of neighbors) = 401: train AUC 0.6605  val AUC 0.6404
+  1 / k  (k = number of neighbors) = 201: train AUC 0.6697  val AUC 0.6350
+  1 / k  (k = number of neighbors) = 101: train AUC 0.6826  val AUC 0.6259
+  1 / k  (k = number of neighbors) = 51: train AUC 0.6998  val AUC 0.6105
+  1 / k  (k = number of neighbors) = 25: train AUC 0.7360  val AUC 0.5916
+  1 / k  (k = number of neighbors) = 11: train AUC 0.8005  val AUC 0.5802
+  1 / k  (k = number of neighbors) = 5: train AUC 0.8765  val AUC 0.5549
+  1 / k  (k = number of neighbors) = 3: train AUC 0.9243  val AUC 0.5380
+  1 / k  (k = number of neighbors) = 1: train AUC 1.0000  val AUC 0.5150
+
+--- Complexity sweep: Neural Network (MLP) ---
+  hidden units (one layer) = 1: train AUC 0.6706  val AUC 0.6531
+  hidden units (one layer) = 2: train AUC 0.6904  val AUC 0.6574
+  hidden units (one layer) = 4: train AUC 0.7028  val AUC 0.6526
+  hidden units (one layer) = 8: train AUC 0.7282  val AUC 0.6468
+  hidden units (one layer) = 16: train AUC 0.7812  val AUC 0.6253
+  hidden units (one layer) = 32: train AUC 0.8517  val AUC 0.6101
+  hidden units (one layer) = 64: train AUC 0.9213  val AUC 0.5985
+  hidden units (one layer) = 128: train AUC 0.9750  val AUC 0.5853
+  hidden units (one layer) = 256: train AUC 0.9986  val AUC 0.5862
+  hidden units (one layer) = 512: train AUC 1.0000  val AUC 0.5768
+
+--- Complexity sweep: Random Forest ---
+  max_depth (100 trees) = 1: train AUC 0.6530  val AUC 0.6354
+  max_depth (100 trees) = 2: train AUC 0.6591  val AUC 0.6375
+  max_depth (100 trees) = 3: train AUC 0.6709  val AUC 0.6431
+  max_depth (100 trees) = 4: train AUC 0.6839  val AUC 0.6471
+  max_depth (100 trees) = 6: train AUC 0.7179  val AUC 0.6508
+  max_depth (100 trees) = 8: train AUC 0.7717  val AUC 0.6522
+  max_depth (100 trees) = 10: train AUC 0.8407  val AUC 0.6514
+  max_depth (100 trees) = 12: train AUC 0.9067  val AUC 0.6527
+  max_depth (100 trees) = 15: train AUC 0.9789  val AUC 0.6480
+  max_depth (100 trees) = 20: train AUC 0.9992  val AUC 0.6384
+  max_depth (100 trees) = 25: train AUC 1.0000  val AUC 0.6355
+  max_depth (100 trees) = 30: train AUC 1.0000  val AUC 0.6304
+
+--- Ablation: Logistic Regression (full model val AUC 0.6619) ---
+
+--- Ablation: Random Forest (full model val AUC 0.6664) ---
+
+=== Ablation Logistic Regression: groups ===
+                                                   removed  val_auc  auc_drop
+                                  GROUP: prior-year visits   0.6137    0.0482
+                           GROUP: admission/discharge info   0.6411    0.0209
+             GROUP: diagnoses (diag_1-3, number_diagnoses)   0.6594    0.0026
+GROUP: medications (all drug columns, change, diabetesMed)   0.6596    0.0023
+                                       GROUP: demographics   0.6614    0.0005
+          GROUP: stay (time, labs, procedures, meds count)   0.6617    0.0003
+                         GROUP: lab results (A1C, glucose)   0.6618    0.0002
+
+=== Ablation Logistic Regression: single features, top 10 drops ===
+                 removed  val_auc  auc_drop
+        number_inpatient   0.6238    0.0382
+discharge_disposition_id   0.6431    0.0188
+             diabetesMed   0.6599    0.0021
+                  diag_1   0.6604    0.0015
+       medical_specialty   0.6610    0.0009
+     admission_source_id   0.6611    0.0008
+             glimepiride   0.6613    0.0007
+        number_diagnoses   0.6613    0.0007
+               metformin   0.6614    0.0006
+       admission_type_id   0.6614    0.0005
+Single features whose removal IMPROVED val AUC: 10 of 43 (largest gain 0.0003)
+
+=== Ablation Random Forest: groups ===
+                                                   removed  val_auc  auc_drop
+                                  GROUP: prior-year visits   0.6203    0.0462
+                           GROUP: admission/discharge info   0.6394    0.0270
+             GROUP: diagnoses (diag_1-3, number_diagnoses)   0.6587    0.0078
+                                       GROUP: demographics   0.6633    0.0031
+          GROUP: stay (time, labs, procedures, meds count)   0.6637    0.0027
+                         GROUP: lab results (A1C, glucose)   0.6646    0.0019
+GROUP: medications (all drug columns, change, diabetesMed)   0.6654    0.0010
+
+=== Ablation Random Forest: single features, top 10 drops ===
+                 removed  val_auc  auc_drop
+        number_inpatient   0.6313    0.0351
+discharge_disposition_id   0.6420    0.0245
+                  diag_1   0.6623    0.0042
+        time_in_hospital   0.6625    0.0039
+                     age   0.6629    0.0035
+        number_diagnoses   0.6638    0.0026
+               glipizide   0.6639    0.0025
+                    race   0.6639    0.0025
+           acetohexamide   0.6639    0.0025
+       medical_specialty   0.6640    0.0025
+Single features whose removal IMPROVED val AUC: 1 of 43 (largest gain 0.0005)
+
+=== Permutation importance (val AUC drop), top 12 ===
+classifier                Logistic Regression  Neural Network (MLP)  Random Forest
+feature                                                                           
+number_inpatient                       0.0672                0.0641         0.0601
+discharge_disposition_id               0.0359                0.0346         0.0480
+diag_1                                 0.0042                0.0053         0.0044
+number_diagnoses                       0.0038                0.0032         0.0025
+diabetesMed                            0.0040                0.0025         0.0008
+age                                    0.0008                0.0024         0.0032
+number_emergency                       0.0010                0.0029         0.0022
+diag_2                                 0.0025                0.0021         0.0013
+medical_specialty                      0.0017                0.0018         0.0012
+admission_source_id                    0.0015                0.0019         0.0008
+metformin                              0.0013                0.0011         0.0010
+A1Cresult                              0.0013                0.0007         0.0014
+
+--- Hidden units: 8-unit network, val AUC 0.6569 ---
+  unit 1: active 70%, output weight +0.55, corr w/ label +0.115 | number_inpatient (+0.49), number_emergency (+0.46), number_outpatient (+0.35), gender_Male (-0.31)
+  unit 2: active 100%, output weight -0.61, corr w/ label -0.094 | time_in_hospital (-0.61), number_diagnoses (-0.55), num_medications (-0.50), age (-0.45)
+  unit 3: active 99%, output weight -0.18, corr w/ label -0.116 | number_diagnoses (-0.48), time_in_hospital (-0.41), number_inpatient (-0.37), admission_source_id_7 (-0.34)
+  unit 4: active 0%, output weight +0.64, corr w/ label +0.000 | age (+0.00), time_in_hospital (+0.00), num_lab_procedures (+0.00), num_procedures (+0.00)
+  unit 5: active 81%, output weight +0.15, corr w/ label +0.073 | num_procedures (-0.33), diabetesMed_Yes (+0.33), diabetesMed_No (-0.33), change_No (-0.29)
+  unit 6: active 0%, output weight +0.55, corr w/ label -0.003 | glipizide_Steady (+0.04), glipizide_No (-0.04), metformin_Steady (+0.03), diag_3_Circulatory (+0.03)
+  unit 7: active 99%, output weight -0.69, corr w/ label -0.104 | number_inpatient (-0.59), time_in_hospital (+0.38), num_lab_procedures (+0.36), number_diagnoses (+0.29)
+  unit 8: active 11%, output weight +0.13, corr w/ label -0.011 | discharge_disposition_id_3 (+0.28), age (+0.20), discharge_disposition_id_1 (-0.19), gender_Male (-0.18)
+
+Done.
